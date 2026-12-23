@@ -4,7 +4,7 @@
 
 > **Academic Recognition**
 > - **Undergraduate Thesis (TFG):** B.Sc. in Computer Engineering, University of Jaén (2026) — **10/10 (Honors / Matrícula de Honor)**.
-> - **Publication:** Co-authored and presented *"A Self-Sovereign Identity framework using blockchain for privacy-preserving data management"* at the **IDEAL2025** international conference.
+> - **Publication:** First-authored [*A Self-sovereign Identity Framework Using Blockchain for Privacy-Preserving Data Management*](https://doi.org/10.1007/978-3-032-10489-2_34), published in **Springer LNCS** (vol. 16239, IDEAL 2025, 2026).
 
 ---
 
