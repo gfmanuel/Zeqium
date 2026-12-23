@@ -1,105 +1,45 @@
-# =================================================================
-# ZEQIUM - MASTER GITIGNORE (versión FINAL y completa - junio 2026)
-# =================================================================
-
-# --- 1. SEGURIDAD Y SECRETOS (CRÍTICO - NUNCA SUBIR) ---
-**/src/config/*-identity.json
-**/config/*-identity.json
-issuer-identity.json
-hotel-identity.json
-police-identity.json
-*.identity.json
+# Secrets, Keys & Credentials
 .env
 .env.*
-.env.local
-.env.development
-.env.production
-token.txt
-credentials.json
 *.pem
 *.key
 *.crt
 *.cer
 *.csr
 *.p12
-**/crypto-config/                  
-**/channel-artifacts/              
-**/wallet/                         
+*-identity.json
+*.identity.json
+credentials.json
+token.txt
+**/crypto-config/
+**/channel-artifacts/
+**/wallet/
 
-# --- 2. BLOCKCHAIN / FABRIC (GENERADOS Y LOCALES) ---
+# Hyperledger Fabric & Go
 **/*.block
 **/*.tx
-genesis.block
-*.tar.gz                           
-vendor/                            
-go.sum                             
-**/bin/                            
+*.tar.gz
+vendor/
+**/bin/
 **/builders/
 **/fabric-samples/
-**/build/
 
-# --- 3. BACKEND & SHARED (NODE.JS) ---
+# Node.js, Next.js & Expo
 **/node_modules/
-**/package-lock.json               
-**/npm-debug.log*
-**/yarn-error.log
 dist/
 build/
 .next/
+.expo/
 coverage/
-/package.json
-
-# --- 4. MOBILE / FLUTTER ---
-**/mobile/**/.dart_tool/
-**/mobile/**/.idea/
-**/mobile/**/build/
-**/mobile/**/GeneratedPluginRegistrant.*
-**/mobile/**/Generated.xcconfig
-**/mobile/**/.flutter-plugins
-**/mobile/**/.flutter-plugins-dependencies
-**/mobile/**/ios/Flutter/flutter_export_environment.sh
-**/mobile/**/ios/Runner/GeneratedPluginRegistrant.*
-
-# --- 5. DOCKER Y ENTORNO LOCAL ---
-docker-compose.override.yml
 *.log
-*.tmp
-*.swp
-*.swo
+
+# Local Scripts, Overrides & IDE
+docker-compose.override.yml
+scripts/
+**/tests/local/
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-*.code-workspace
-
-# --- 6. SCRIPTS Y PRUEBAS LOCALES ---
-generateKey.js
-generateHotelKey.js
-test-checkin.js
-test-*.js
-**/tests/local/
-simulador-wallet.js
-build-hotel-web.sh
-build-landing-web.sh
-deploy-police-web.sh
-setup-mobile.sh
-scripts/
-
-# --- 7. ARCHIVOS QUE APARECEN EN TU GIT STATUS Y NO DEBEN SUBIRSE ---
-../docker-compose.yaml              
-../package-lock.json               
-../blockchain/network/zeqium.tar.gz 
-../blockchain/chaincode/chaincode  
-../blockchain/chaincode/zeqium     
-../blockchain/network/crypto-config/ 
-../blockchain/network/connection-*.json 
-
-# --- 8. CARPETAS FRONTEND Y BUNDLES ---
-bundle-hotel/
-bundle-landing/
-bundle-police/
-/police-api/
-bundle-hotel.tar.gz
-bundle-landing.tar.gz
-bundle-main.tar.gz
-bundle-police.tar.gz
+*.swp
+*.tmp
