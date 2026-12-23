@@ -1,32 +1,73 @@
-# Zeqium — Identidad Auto-Soberana (SSI) para el Sector Hotelero
+# Zeqium — Self-Sovereign Identity (SSI) Ecosystem for Hospitality
 
-Zeqium es un ecosistema de identidad digital auto-soberana (SSI) diseñado para revolucionar el sector hotelero, resolviendo los problemas actuales de privacidad y devolviendo el control total de los datos al huésped. 
+**Zeqium** is a full-stack Self-Sovereign Identity (SSI) architecture designed to enable fast, privacy-preserving guest check-in in the hospitality sector. It connects issuing authorities (Police) with verifying establishments (Hotels) using verifiable credentials, selective disclosure, and a permissioned blockchain, minimizing personal data retention in compliance with GDPR.
 
-El proyecto conecta a autoridades emisoras (Policía) con establecimientos verificadores (Hoteles) creando un flujo de confianza digital sin precedentes. Su arquitectura garantiza la privacidad por diseño mediante la divulgación selectiva y la criptografía avanzada. Esto permite verificar la identidad del usuario en menos de un segundo sin retener copias de documentos ni datos personales excesivos, garantizando una experiencia sin fricciones y el cumplimiento estricto del RGPD.
+> **Academic Recognition**
+> - **Undergraduate Thesis (TFG):** B.Sc. in Computer Engineering, University of Jaén (2026) — **10/10 (Honors / Matrícula de Honor)**.
+> - **Publication:** Co-authored and presented *"A Self-Sovereign Identity framework using blockchain for privacy-preserving data management"* at the **IDEAL2025** international conference.
 
 ---
 
-## 🏗️ Arquitectura del Sistema
+## System Architecture
 
-La solución está construida bajo una arquitectura de cuatro capas altamente escalable, separando el entorno móvil, las interfaces de usuario, la lógica de negocio y la capa de confianza descentralizada.
+The platform is structured into four decoupled layers separating the mobile holder environment, institutional web portals, backend middleware, and the decentralized trust layer:
 
-### CAPA 1: Frontend Móvil
-Representa el lado del titular de la identidad (el huésped) a través de la **Zeqium Wallet App** (React Native). Esta capa centraliza la seguridad del usuario y gestiona:
-* **Módulo Escáner:** Captura e interpretación de los códigos QR institucionales para iniciar los flujos de comunicación.
-* **Almacenamiento Cifrado y Base de Datos Local:** Protección de las claves privadas en el hardware del dispositivo y gestión del estado de las credenciales del usuario de forma aislada.
-* **Motor Criptográfico:** Encargado de las operaciones matemáticas de alta seguridad, la gestión de firmas y la generación de presentaciones con divulgación selectiva para compartir solo lo necesario.
+### 1. Mobile Frontend (Identity Holder)
+- **Zeqium Wallet App (`mobile/wallet-app`):** Built with **React Native (Expo)**.
+- **QR Scanner:** Captures institutional verification and issuance requests to initiate authentication flows.
+- **Encrypted Local Storage:** Isolates user credentials and protects private keys on the device.
+- **Cryptographic Engine:** Handles digital signatures (**Ed25519**) and generates selective disclosure presentations (**SD-JWT**) so guests only share the exact attributes required for check-in.
 
-### CAPA 2: Portales Web
-Interfaces gráficas orientadas a la operativa de las instituciones que participan en el ecosistema:
-* **Portal Policial (Autoridad Emisora):** Entorno de administración que proporciona los formularios y herramientas necesarias para la emisión oficial de los DNI digitales hacia los dispositivos de los ciudadanos.
-* **Portal Hotelero (Establecimiento Verificador):** Interfaz para recepcionistas que incluye el terminal de validación de huéspedes y un panel de control con actualizaciones de registro en tiempo real.
+### 2. Web Portals (Issuer & Verifier)
+- **Institutional Interfaces (`frontend`):** Built with **Next.js**.
+- **Police Portal (Issuer):** Administrative dashboard for issuing official digital identity credentials to citizens' mobile wallets.
+- **Hotel Portal (Verifier):** Receptionist terminal for guest validation and real-time check-in status tracking.
 
-### CAPA 3: Middleware y Gateway
-El núcleo lógico del sistema. Actúa como puente de comunicación bidireccional entre las interfaces de usuario y la red blockchain, orquestado a través de un proxy inverso.
-* **API Policial:** Gestiona la lógica de emisión, empaquetando las credenciales verificables y anclando los registros públicos de los identificadores en la red descentralizada.
-* **API Hotelera:** Responsable de la validación criptográfica de las respuestas de los usuarios. Gestiona la prevención de ataques de repetición (Anti-Replay), el descifrado seguro de los paquetes de datos y el registro persistente de las estancias en bases de datos relacionales propias.
+### 3. Middleware & API Gateway
+- **Backend Services (`backend`):** Built with **Node.js**, routed through an **NGINX** reverse proxy, and backed by **PostgreSQL** and **Redis**.
+- **Police API:** Packages verifiable credentials and anchors public identifier metadata and schemas on-chain.
+- **Hotel API:** Performs cryptographic verification of guest presentations, enforces **anti-replay protection** (using ephemeral challenges/nonces in Redis), decrypts payloads, and persists validated stay records in PostgreSQL.
 
-### CAPA 4: Red Blockchain On-Chain
-La capa de confianza distribuida, construida sobre una red **Hyperledger Fabric** de carácter permisionado.
-* **Organizaciones y Nodos:** Estructurada mediante clústeres de nodos y sistemas de ordenamiento que garantizan la alta disponibilidad y la sincronización del estado mundial.
-* **Smart Contract y Consenso:** Aloja la lógica de negocio inmutable (gobernanza de credenciales, revocaciones y registros de auditoría), ejecutada bajo políticas de endoso estrictas entre las organizaciones participantes.
+### 4. On-Chain Blockchain Layer
+- **Permissioned Network (`blockchain`):** Built on **Hyperledger Fabric**.
+- **Organizations & Nodes:** Multi-organization peer topology and ordering service ensuring high availability and ledger consistency.
+- **Chaincode & Consensus:** Smart contracts written in **Go** enforcing credential governance, revocation registries, and audit trails under strict endorsement policies.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| **Blockchain** | Hyperledger Fabric, Go (Chaincode) |
+| **Backend & Data** | Node.js, PostgreSQL, Redis, NGINX |
+| **Web & Mobile** | Next.js, React Native (Expo) |
+| **Cryptography & Privacy** | Self-Sovereign Identity (SSI), SD-JWT, Ed25519, Anti-Replay |
+| **Infrastructure** | Docker, Linux |
+
+---
+
+## Repository Structure
+
+```text
+Zeqium/
+├── backend/              # Police & Hotel REST APIs (Node.js)
+├── blockchain/           # Hyperledger Fabric network config & Go chaincode
+├── frontend/             # Police (Issuer) and Hotel (Verifier) web portals (Next.js)
+├── infrastructure/       # Containerization, NGINX reverse proxy & deployment configs
+├── mobile/
+│   └── wallet-app/       # Holder mobile wallet (React Native / Expo)
+└── README.md
+```
+
+---
+
+## Repository Scope & Security Notice
+
+This repository is published as an **architectural and source-code reference**. Cryptographic key material, TLS certificates, `.env` secrets, and internal test/provisioning scripts have been intentionally excluded for security reasons; therefore, the repository is not intended for out-of-the-box deployment without generating local network crypto artifacts and environment variables.
+
+---
+
+## Author & License
+- **Author:** Manuel Garrido Fúnez — University of Jaén (UJA)
+- **License:** Apache License 2.0 (see `LICENSE` for details).
